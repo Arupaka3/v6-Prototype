@@ -64,3 +64,11 @@ export interface FavoriteStore {
   created_at: string;
 }
 
+export interface Session {
+  user: {
+    id: string;
+    email?: string;
+  };
+  access_token?: string;
+}
+

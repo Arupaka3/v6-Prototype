@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Camera } from 'lucide-react';
-import type { Session } from '@supabase/supabase-js';
-import type { SpendingGoal, Receipt } from '../types';
+import type { SpendingGoal, Receipt, Session } from '../types';
 import { supabase } from '../lib/supabase';
 
 interface SettingsViewProps {

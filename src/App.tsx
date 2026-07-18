@@ -13,7 +13,7 @@ import DevDashboard from './components/DevDashboard';
 import SettingsView from './components/SettingsView';
 import MyItemsView from './components/MyItemsView';
 import { supabase } from './lib/supabase';
-import type { Session } from '@supabase/supabase-js';
+import type { Session } from './types';
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -191,8 +191,9 @@ function App() {
   ) => {
     if (!session) return;
 
-    // 今月の定義は 2026-05
-    const thisMonthReceipts = currentReceipts.filter(r => r.date.startsWith('2026-05'));
+    const now = new Date();
+    const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const thisMonthReceipts = currentReceipts.filter(r => r.date.startsWith(currentMonth));
     const currentAmount = thisMonthReceipts.reduce((sum, r) => sum + r.amount, 0);
     const currentCount = thisMonthReceipts.length;
 

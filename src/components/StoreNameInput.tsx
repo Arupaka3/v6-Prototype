@@ -220,7 +220,7 @@ const StoreNameInput: React.FC<StoreNameInputProps> = ({ value, onChange, userId
         if (historyRes.data) {
           const recent = [...new Set(
             historyRes.data.map((r: any) => r.store_name as string).filter(Boolean)
-          )].slice(0, 5);
+          )].slice(0, 5) as string[];
           setRecentStores(recent);
         }
         if (favRes.data) {

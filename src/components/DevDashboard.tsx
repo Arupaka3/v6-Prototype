@@ -1,7 +1,7 @@
 // TODO: remove before production release - dev only
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import type { Session } from '@supabase/supabase-js';
+import type { Session } from '../types';
 
 type TabType = 'receipts' | 'wish_list' | 'user_settings' | 'streaks' | 'badges';
 
